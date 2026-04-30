@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:prvp2_1/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('renders Instagram inspired home feed', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const InstagramFeedApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Instagram'), findsOneWidget);
+    expect(find.byKey(const Key('stories_list')), findsOneWidget);
+    expect(find.byKey(const Key('posts_list')), findsOneWidget);
+    expect(find.byIcon(Icons.favorite_border), findsWidgets);
+    expect(find.byIcon(Icons.search), findsOneWidget);
+    expect(find.byIcon(Icons.home_filled), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('allows liking and selecting profile nav', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const InstagramFeedApp());
+
+    await tester.ensureVisible(find.byKey(const Key('like_button_0')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('like_button_0')));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('profile_nav_item')));
+    await tester.pump();
+
+    final profileContainer = tester.widget<Container>(
+      find.byKey(const Key('profile_nav_container')),
+    );
+    final decoration = profileContainer.decoration! as BoxDecoration;
+
+    expect(decoration.border, isNotNull);
+    expect(decoration.border!.top.color, Colors.black);
   });
 }

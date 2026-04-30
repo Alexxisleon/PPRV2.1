@@ -1,17 +1,56 @@
-# prvp2_1
+# PPRV2.1
 
-A new Flutter project.
+# Instagram Feed UI
 
-## Getting Started
+Projeto desenvolvido em Flutter para reproduzir visualmente o feed principal do Instagram como atividade da disciplina de Desenvolvimento Mobile.
 
-This project is a starting point for a Flutter application.
+## Informacoes Academicas
 
-A few resources to get you started if this is your first Flutter project:
+- Disciplina: Desenvolvimento Mobile
+- Universidade: Universidade Tuiuti do Parana
+- Periodo: 5o periodo
+- Professor: Chaua Queirolo
+- Integrantes:
+  - Cristian Alex Anyaipoma Leon
+  - Fabio Rogerio Munhoz Junior
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Descricao do Projeto
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Este aplicativo simula o feed principal do Instagram com foco em fidelidade visual, hierarquia de informacoes, alinhamento, espacamentos e boas praticas de composicao com widgets Flutter.
+
+## Inspiracao
+
+- Aplicativo utilizado como inspiracao: Instagram
+
+## Tecnologias Utilizadas
+
+- Flutter
+- Dart
+- Material Design Icons
+
+## Como Executar o Projeto
+
+1. Abra o projeto no Android Studio ou VS Code com Flutter configurado.
+2. Execute `flutter pub get`.
+3. Inicie um emulador Android ou conecte um dispositivo.
+4. Rode `flutter run`.
+
+## Estrutura Principal
+
+```text
+lib/
+├── main.dart
+├── screens/
+│   └── home_screen.dart
+├── widgets/
+│   ├── app_top_bar.dart
+│   ├── bottom_nav_bar.dart
+│   ├── post_card.dart
+│   └── story_item.dart
+└── data/
+    └── mock_data.dart
+```
+
+## Observacao
+
+Todos os dados apresentados no app sao ficticios e estaticos. O projeto nao utiliza API, autenticacao, banco de dados ou backend.
